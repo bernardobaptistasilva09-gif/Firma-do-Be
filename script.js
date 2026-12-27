@@ -16,7 +16,7 @@ const paid=p=>S.payments.filter(x=>x.projectId===p.id).reduce((a,x)=>a+x.cents,0
 const fin=p=>!paid(p)?'Não pago':due(p)?'Parcialmente pago':'Pago integralmente';
 const inMonth=m=>S.payments.filter(x=>x.date.startsWith(m)).reduce((a,x)=>a+x.cents,0),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 /* diálogos */
-function modal(html,onOk,ok='Salvar'){const d=$('#dlg');d.innerHTML=`<form method="dialog">${html}<p><button value="x" formnovalidate>Fechar</button> ${onOk?`<button class="p" value="ok">${ok}</button>`:''}</p></form>`;d.returnValue='';d.onclose=()=>{if(d.returnValue==='ok')onOk(Object.fromEntries(new FormData(d.firstChild)))};d.showModal()}
+function modal(html,onOk,ok='Salvar'){const d=$('#dlg');d.innerHTML=`<form method="dialog">${html}<p><button type="button" onclick="this.closest('dialog').close()">Fechar</button> ${onOk?`<button class="p" value="ok">${ok}</button>`:''}</p></form>`;d.returnValue='';d.onclose=()=>{if(d.returnValue==='ok')onOk(Object.fromEntries(new FormData(d.firstChild)))};d.showModal()}
 const fld=(l,n,v='',t='text',x='')=>`<label>${l}<input name="${n}" type="${t}" value="${esc(v)}" ${x}></label>`;
 const money=c=>(c/100).toFixed(2).replace('.',',');
 function edit(id){const p=S.projects.find(x=>x.id===id)||{start:today()};
